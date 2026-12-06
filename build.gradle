@@ -1,0 +1,55 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven {
+            name = "forge"
+            url = "https://maven.minecraftforge.net/"
+        }
+        maven {
+            name = "sonatype"
+            url = "https://oss.sonatype.org/content/repositories/snapshots/"
+        }
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.1-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+version = "1.0"
+group = "com.example.tickclick"
+archivesBaseName = "tickclick"
+
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+minecraft {
+    version = "1.8.9-11.15.1.2318-1.8.9"
+    runDir = "run"
+    mappings = "stable_22"
+    makeObfSourceJar = false
+}
+
+dependencies {
+    // 추가 외부 라이브러리가 필요하면 여기에 작성
+}
+
+processResources {
+    inputs.files "src/main/resources/mcmod.info"
+
+    expand(
+            'version': project.version,
+            'mcversion': project.minecraft.version
+    )
+
+    from("src/main/resources/mcmod.info") {
+        into ""
+    }
+
+    exclude "mcmod.info"
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}

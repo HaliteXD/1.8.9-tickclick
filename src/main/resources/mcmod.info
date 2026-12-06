@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "tickclick",
+    "name": "Tick Click Mod",
+    "description": "Distributes rapid or double clicks evenly across Minecraft 1.8.9 ticks.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Halite"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
